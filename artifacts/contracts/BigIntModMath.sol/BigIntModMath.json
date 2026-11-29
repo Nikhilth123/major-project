@@ -1,0 +1,21 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "BigIntModMath",
+  "sourceName": "contracts/BigIntModMath.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "InvalidModulus",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ModExpFailed",
+      "type": "error"
+    }
+  ],
+  "bytecode": "0x6080806040523460175760399081601c823930815050f35b5f80fdfe5f80fdfea264697066735822122063820ce4a95efcdb8aabb83cc3d40d8aa38b4c34d25ea3995e43f03dbcd679f764736f6c63430008180033",
+  "deployedBytecode": "0x5f80fdfea264697066735822122063820ce4a95efcdb8aabb83cc3d40d8aa38b4c34d25ea3995e43f03dbcd679f764736f6c63430008180033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}

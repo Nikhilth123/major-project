@@ -1,0 +1,35 @@
+{
+  "name": "blockchain-iot-abac-rbac",
+  "version": "1.0.0",
+  "description": "Privacy-Preserving Hybrid Blockchain Access Control System for IoT Devices (Synthesizing Hidden-Policy DT-PKC ABAC, BloAC Edge Trust ABAC, BB-ABAC Hash Anchoring, and Dynamic Gated RBAC)",
+  "main": "src/server.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js",
+    "simulate": "hardhat run scripts/simulate.js",
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "blockchain",
+    "iot",
+    "access-control",
+    "abac",
+    "rbac",
+    "solidity",
+    "dt-pkc",
+    "zero-knowledge-proof",
+    "hardhat"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.1.0",
+    "ethers": "^6.13.4",
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.19"
+  }
+}

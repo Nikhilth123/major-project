@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blockchain-Based IoT Access Control System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-icon">🛡️</div>
+        <div>
+          <h1>Decentralized IoT Access Control System</h1>
+          <p class="subtitle">Major Project Implementation • Multi-Paper Synthesis (Solidity & JS)</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-purple">DT-PKC Privacy Engine</span>
+        <span class="badge badge-blue">BloAC 7-Attribute ABAC</span>
+        <span class="badge badge-green">Gated Dynamic RBAC</span>
+        <span class="badge badge-amber">Raft Consensus</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-overview">Architecture & Contracts</button>
+      <button class="tab-btn" data-tab="tab-entities">Entities & 7-Attributes</button>
+      <button class="tab-btn" data-tab="tab-evaluate">Access Control Studio</button>
+      <button class="tab-btn" data-tab="tab-privacy">Hidden Policy & ZKP</button>
+      <button class="tab-btn" data-tab="tab-audits">Audit Trail & Benchmarks</button>
+    </div>
+
+    <!-- TAB 1: ARCHITECTURE & CONTRACTS -->
+    <div id="tab-overview" class="tab-content active">
+      <div class="card-grid">
+        <div class="card">
+          <h3>Smart Contracts Architecture (Solidity EVM)</h3>
+          <div class="contracts-list" id="contracts-list">
+            <div class="loading">Loading contracts...</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Raft Assistant Decryption Coalition (Paper 1)</h3>
+          <p class="desc">Multiple assistant groups conduct collaborative decryption of hidden policies with Raft leader election and failover resilience.</p>
+          <div class="raft-grid" id="raft-groups">
+            <div class="loading">Loading Raft status...</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-secondary" onclick="simulateLeaderCrash(0)">Simulate Leader Crash (Org 0)</button>
+            <button class="btn btn-secondary" onclick="simulateLeaderCrash(1)">Simulate Leader Crash (Org 1)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card full-width">
+        <h3>Research Papers Synthesis Matrix</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Research Paper</th>
+              <th>Core Mechanism</th>
+              <th>Our Implementation (Solidity & JS)</th>
+              <th>Security / Practical Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Wu et al. (FGCS 2023)</strong></td>
+              <td>DT-PKC Homomorphic Encryption + ZKP</td>
+              <td><code>BigIntModMath.sol</code>, <code>PolicyDecisionPoint.sol</code>, <code>dtpkc.js</code>, <code>zkp.js</code></td>
+              <td>Hides policies & attributes; verified on-chain via EVM precompile <code>0x05</code></td>
+            </tr>
+            <tr>
+              <td><strong>Roy & Ghosh (BloAC 2024)</strong></td>
+              <td>7-Attribute ABAC, U2D/D2D Algs, Linear Trust</td>
+              <td><code>AttributeAuthority.sol</code>, <code>PolicyDecisionPoint.sol</code>, <code>sessionChannel.js</code></td>
+              <td>Edge-hosted, zero cloud dependency, mitigates DDoS via auto-blocking at Trust=0</td>
+            </tr>
+            <tr>
+              <td><strong>Wang et al. (BB-ABAC 2022)</strong></td>
+              <td>Off-chain Attribute Anchoring & Capability Tokens</td>
+              <td><code>AttributeAuthority.sol</code>, <code>PolicyAdministration.sol</code>, <code>edgeGateway.js</code></td>
+              <td>Cryptographic integrity of off-chain attributes via ECDSA signatures & on-chain hashes</td>
+            </tr>
+            <tr>
+              <td><strong>Baradia & Jain (ACROSET 2026)</strong></td>
+              <td>Hybrid RBAC with <code>isActive</code> & Gated Storage</td>
+              <td><code>HybridRBAC.sol</code>, <code>IoTResourceStorage.sol</code></td>
+              <td>Temporary deactivation without role revocation; zero-trust inter-contract gatehouse</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: ENTITIES & ATTRIBUTES -->
+    <div id="tab-entities" class="tab-content">
+      <div class="card full-width">
+        <div class="card-header-flex">
+          <h3>Registered Users (BloAC 7-Attribute Model + Dynamic isActive Flag)</h3>
+          <button class="btn btn-sm btn-primary" onclick="loadEntities()">Refresh</button>
+        </div>
+        <table class="data-table" id="users-table">
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Account</th>
+              <th>User Level</th>
+              <th>Sensitivity Clearance</th>
+              <th>Zone</th>
+              <th>Validity</th>
+              <th>Trust Score</th>
+              <th>Hybrid RBAC Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="9" class="loading">Loading users...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card full-width">
+        <div class="card-header-flex">
+          <h3>Registered IoT Devices (BloAC 7-Attribute Model)</h3>
+          <button class="btn btn-sm btn-primary" onclick="loadEntities()">Refresh</button>
+        </div>
+        <table class="data-table" id="devices-table">
+          <thead>
+            <tr>
+              <th>Device ID</th>
+              <th>Type</th>
+              <th>Sensitivity</th>
+              <th>Zone</th>
+              <th>Usual Access Hours</th>
+              <th>Supported Resource</th>
+              <th>Trust Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="8" class="loading">Loading devices...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: ACCESS CONTROL STUDIO -->
+    <div id="tab-evaluate" class="tab-content">
+      <div class="card-grid">
+        <div class="card">
+          <h3>Execute Access Request (BloAC & BB-ABAC)</h3>
+          <form id="access-form" onsubmit="submitAccessRequest(event)">
+            <div class="form-group">
+              <label>Requester User / Device:</label>
+              <select id="access-requester" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label>Target IoT Device:</label>
+              <select id="access-device" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label>Action Type:</label>
+              <select id="access-action" class="form-control">
+                <option value="0">Read (0)</option>
+                <option value="1">Write (1)</option>
+                <option value="2">Execute (2)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Requested Resource:</label>
+              <input type="text" id="access-resource" class="form-control" value="heart_rate_stream">
+            </div>
+            <div class="form-group">
+              <label>Simulated Logical Hour (0-23):</label>
+              <input type="number" id="access-hour" class="form-control" min="0" max="23" value="12">
+            </div>
+            <button type="submit" class="btn btn-primary full-width" id="btn-eval">Evaluate Access Request</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Evaluation Result & Edge Session</h3>
+          <div id="eval-result" class="result-box placeholder">
+            Execute an access request to view real-time decision, trust changes, and ChaCha20-Poly1305 edge session keys.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: HIDDEN POLICY & PRIVACY -->
+    <div id="tab-privacy" class="tab-content">
+      <div class="card full-width">
+        <h3>Wu et al. (FGCS 2023) Privacy-Preserving Hidden Policy Engine</h3>
+        <p class="desc">
+          Evaluates an encrypted access policy <code>[P]_pk&Sigma;</code> against encrypted user attributes <code>[S]_pk&Sigma;</code>.
+          The smart contract computes the homomorphic encrypted difference <code>CT_result</code> on-chain, assistant nodes partially decrypt with ZKP proofs, and Solidity verifies ZKPs before granting access!
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h4>Uploaded Hidden Policies on Blockchain</h4>
+            <div id="hidden-policies-list">
+              <div class="loading">Loading hidden policies...</div>
+            </div>
+            <div class="card-actions" style="margin-top: 1rem;">
+              <button class="btn btn-primary" onclick="executeHiddenPolicyEval()">Evaluate Selected Hidden Policy</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Homomorphic Computation & ZKP Verification Result</h4>
+            <div id="hidden-result" class="result-box placeholder">
+              Click "Evaluate Selected Hidden Policy" to trigger on-chain homomorphic difference calculation and ZKP verification.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: AUDITS & BENCHMARKS -->
+    <div id="tab-audits" class="tab-content">
+      <div class="card full-width">
+        <div class="card-header-flex">
+          <h3>Immutable On-Chain Access Audit Trail</h3>
+          <button class="btn btn-sm btn-primary" onclick="loadAudits()">Refresh Audits</button>
+        </div>
+        <table class="data-table" id="audits-table">
+          <thead>
+            <tr>
+              <th>Audit ID</th>
+              <th>Requester</th>
+              <th>Target Device</th>
+              <th>Action</th>
+              <th>Decision</th>
+              <th>Reason</th>
+              <th>Token ID</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="8" class="loading">Loading audits...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
